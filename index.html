@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- 自分のファイルだけを読み、外への通信とフォームの送信を止める -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>おでん ふたとき｜席を選べる8席のおでん屋【制作サンプル】</title>
+  <meta name="description" content="架空のおでん屋のホームページの制作サンプルです。店を上から見た図で、人数と時間に合わせて空いている席を選べます。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="早い席は白い大根、遅い席は茶色い大根。【制作サンプル】">
+  <meta property="og:description" content="カウンター8席の架空のおでん屋。席の図から選ぶ予約の見本を試せます。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%233d1d0b'/%3E%3Cpath%20d='M16%205a11%2011%200%200%200%200%2022z'%20fill='%23f5eedc'/%3E%3Cpath%20d='M16%205a11%2011%200%200%201%200%2022z'%20fill='%23cf8737'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="seats.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<div class="sample">
+  <p>制作サンプル・架空のお店です</p>
+  <a href="#made">工夫した点</a>
+</div>
+<header class="top">
+  <a class="name" href="#main">おでん ふたとき</a>
+  <nav aria-label="ページの中">
+    <a href="#night">大根の1晩</a>
+    <a href="#seats">席を選ぶ</a>
+    <a href="#menu">品書き</a>
+    <a href="#place">場所と時間</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="plank" aria-hidden="true"></div>
+
+  <!-- 最初の画面 -->
+  <section class="hero">
+    <div class="art">
+      <img src="images/pot-early-1170.webp" srcset="images/pot-early-1170.webp 1170w, images/pot-early-1948.webp 1948w" sizes="(max-width: 68.6875em) 100vw, 66vw" width="1948" height="1400" fetchpriority="high" alt="鍋を上から見た絵。左の大根は白く、右の大根はだしの色に染まっている。">
+      <img class="stain" src="images/pot-late-1170.webp" srcset="images/pot-late-1170.webp 1170w, images/pot-late-1948.webp 1948w" sizes="(max-width: 68.6875em) 100vw, 66vw" width="1948" height="1400" alt="">
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="arm"><b>17:30</b><b>19:45</b></div>
+    <div class="say">
+      <h1 class="v"><span>早い席は白い大根、</span><span>遅い席は茶色い大根。</span></h1>
+      <div class="lead">
+        <p class="kind">カウンター8席のおでん屋</p>
+        <p>毎晩、開店の前に新しい大根を鍋へ入れます。<span class="nb">17時30分の回と、</span><span class="nb">19時45分の回。</span>来る時間で、同じ大根の味が変わります。</p>
+        <a class="btn" href="#seats">空いている席を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 大根の1晩 -->
+  <section class="night" id="night">
+    <h2 class="v"><span>同じ大根に、</span><span><i class="tcy">2</i>回食べごろがあります。</span></h2>
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="round">
+      <img class="big" src="images/daikon-night-900.webp" srcset="images/daikon-night-900.webp 900w, images/daikon-night-1600.webp 1600w" sizes="(max-width: 44.9375em) 124vw, 80vw" width="1600" height="1600" loading="lazy" alt="">
+      <div class="two">
+        <div class="early">
+          <h3>17:30</h3>
+          <p>まだ白い。箸を入れると、大根の水気が先に出ます。からしを少し。</p>
+        </div>
+        <div class="late">
+          <h3>19:45</h3>
+          <p>角までだしの色。箸で押すと、すっと割れます。からしは、なくても。</p>
+        </div>
+      </div>
+    </div>
+    <p class="after">どちらがおいしいかは、店の中でも意見が割れています。迷ったら、明日の予定が早いほうで決めてください。</p>
+    <div class="thing t-karashi" aria-hidden="true">
+      <img src="images/karashi.webp" width="200" height="200" loading="lazy" alt="">
+      <img class="hashi" src="images/hashi.webp" width="40" height="270" loading="lazy" alt="">
+    </div>
+  </section>
+
+  <!-- 席を選ぶ。計算は seats.js、画面の動きは page.js -->
+  <section class="seats" id="seats">
+    <div class="shead">
+      <h2 class="v"><span>戸を開ける前に、</span><span>席を決めておけます。</span></h2>
+      <div class="sleft">
+        <p class="lead2">店を上から見た図です。人数と曜日と時間を選んで、空いている席を押してください。</p>
+        <p class="caution">空き状況は見本です。ここから本当の予約はできません。</p>
+        <p class="first" id="no-script">席の図を試すには、ブラウザの JavaScript を有効にしてください。</p>
+        <div class="pick" id="pick" hidden>
+          <fieldset class="seg">
+            <legend>人数</legend>
+            <div>
+              <label><input type="radio" name="people" value="1" checked><span>1人</span></label>
+              <label><input type="radio" name="people" value="2"><span>2人</span></label>
+              <label><input type="radio" name="people" value="3"><span>3人</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>曜日</legend>
+            <div>
+              <label><input type="radio" name="day" value="月" checked><span>月</span></label>
+              <label><input type="radio" name="day" value="火"><span>火</span></label>
+              <label><input type="radio" name="day" value="水"><span>水</span></label>
+              <label><input type="radio" name="day" value="木"><span>木</span></label>
+              <label><input type="radio" name="day" value="金"><span>金</span></label>
+              <label><input type="radio" name="day" value="土"><span>土</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg seg-t">
+            <legend>時間</legend>
+            <div>
+              <label><input type="radio" name="time" value="early" checked><span><img src="images/daikon-early.webp" width="200" height="208" alt=""><em>17:30〜19:30</em>白い大根</span></label>
+              <label><input type="radio" name="time" value="late"><span><img src="images/daikon-late.webp" width="200" height="208" alt=""><em>19:45〜21:45</em>茶色い大根</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <div class="book" id="book" data-time="early" hidden>
+      <div>
+        <div class="map" role="group" aria-label="席の図">
+          <img class="room" src="images/room-early-812.webp" srcset="images/room-early-812.webp 812w, images/room-early-1560.webp 1560w" sizes="(max-width: 68.6875em) 100vw, 52vw" width="1560" height="1191" loading="lazy" alt="">
+          <img class="pot-late late" src="images/room-pot-late.webp" width="800" height="416" loading="lazy" alt="">
+          <div id="dishes" aria-hidden="true"></div>
+          <svg viewBox="0 0 812 620" aria-hidden="true">
+            <text x="332" y="472">鍋</text>
+            <text x="757" y="560">入口</text>
+            <path id="link" fill="none" stroke="#f0c33c" stroke-width="24" stroke-linejoin="round"/>
+          </svg>
+          <div id="chairs"></div>
+        </div>
+        <div class="under">
+          <ul class="legend">
+            <li><i class="seat free"></i>空き</li>
+            <li><i class="seat taken"></i>予約あり</li>
+            <li><i class="seat chosen"></i>選んだ席</li>
+            <li><i class="seat apart"></i>並べない席</li>
+          </ul>
+          <p id="pair-note" hidden>並んで座れる席だけ選べます。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <!-- 読み上げに伝えるのは、この短い文だけ -->
+        <p class="sr" id="say" role="status"></p>
+
+        <p class="first" id="guide">空いている席を押すと、どんな席か分かります。</p>
+
+        <div class="none" id="none" hidden>
+          <img src="images/daikon-late.webp" width="200" height="208" loading="lazy" alt="">
+          <p><strong id="none-title"></strong><span id="none-text"></span></p>
+        </div>
+
+        <div id="reserve" hidden>
+          <ul class="desc" id="reserve-seats"></ul>
+          <h3 id="reserve-title"></h3>
+          <p class="note">これは見本のフォームです。入力した内容は送られず、保存もされません。本当の名前やメールアドレスは入れないでください。</p>
+          <form id="form" novalidate autocomplete="off" aria-labelledby="reserve-title">
+            <div class="fld">
+              <label for="name">お名前<small>必須・50字まで</small></label>
+              <input id="name" name="name" type="text" required aria-describedby="name-example">
+              <p class="err" id="name-error" hidden></p>
+              <p class="ex" id="name-example">例）見本 花子</p>
+            </div>
+            <div class="fld">
+              <label for="mail">メールアドレス<small>必須</small></label>
+              <input id="mail" name="mail" type="email" required aria-describedby="mail-example">
+              <p class="err" id="mail-error" hidden></p>
+              <p class="ex" id="mail-example">例）hanako@example.com</p>
+            </div>
+            <div class="fld">
+              <label for="avoid">食べられないもの<small>任意・200字まで</small></label>
+              <textarea id="avoid" name="avoid" rows="2" aria-describedby="avoid-example"></textarea>
+              <p class="err" id="avoid-error" hidden></p>
+              <p class="ex" id="avoid-example">例）牛すじ</p>
+            </div>
+            <div class="acts">
+              <button class="btn" type="submit">この席を予約する</button>
+              <button class="sub" type="button" id="fill">見本の内容を入れる</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="done" hidden>
+          <h3 id="done-title" tabindex="-1">見本なので、予約は入っていません</h3>
+          <p>実際のサイトなら、ここで予約が決まり、確認のメールが届きます。</p>
+          <dl class="sum">
+            <dt>人数</dt><dd id="sum-people"></dd>
+            <dt>曜日と時間</dt><dd id="sum-time"></dd>
+            <dt>席</dt><dd id="sum-seats"></dd>
+            <dt>食べられないもの</dt><dd id="sum-avoid"></dd>
+          </dl>
+          <button class="sub" type="button" id="again">別の席でもう一度試す</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品書き -->
+  <section class="menu" id="menu">
+    <div class="board">
+      <h2 class="v"><span><i class="tcy">1</i>つから、</span><span>鍋の中のものを。</span></h2>
+      <div class="list">
+        <p class="yen">見本の金額・税込</p>
+        <dl>
+          <div>
+            <dt>大根</dt>
+            <dd class="price">250円</dd>
+            <dd class="word">時間で色が変わる、この店の時計</dd>
+          </div>
+          <div>
+            <dt>玉子</dt>
+            <dd class="price">180円</dd>
+            <dd class="word">黄身をだしに溶かすなら、最後に</dd>
+          </div>
+          <div>
+            <dt>こんにゃく</dt>
+            <dd class="price">160円</dd>
+            <dd class="word">両面に細かい切り目</dd>
+          </div>
+          <div>
+            <dt>厚揚げ</dt>
+            <dd class="price">220円</dd>
+            <dd class="word">煮る前に、表を焼きます</dd>
+          </div>
+          <div>
+            <dt>ちくわぶ</dt>
+            <dd class="price">200円</dd>
+            <dd class="word">遅い回は、かなりやわらかめ</dd>
+          </div>
+          <div>
+            <dt>いわしのつみれ</dt>
+            <dd class="price">320円</dd>
+            <dd class="word">注文を聞いてから鍋へ</dd>
+          </div>
+          <div>
+            <dt>牛すじ</dt>
+            <dd class="price">380円</dd>
+            <dd class="word">串で2本</dd>
+          </div>
+          <div>
+            <dt>茶めし</dt>
+            <dd class="price">300円</dd>
+            <dd class="word">小さめの茶わん。だしをかけても</dd>
+          </div>
+          <div>
+            <dt>ほうじ茶</dt>
+            <dd class="price">200円</dd>
+            <dd class="word">おかわりできます</dd>
+          </div>
+          <div>
+            <dt>瓶ビール（中瓶）</dt>
+            <dd class="price">700円</dd>
+            <dd class="word">お酒はこの1種類だけ</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <div class="potcol">
+      <img class="pot2" src="images/ingredients-900.webp" srcset="images/ingredients-900.webp 900w, images/ingredients-1520.webp 1520w" sizes="(max-width: 68.6875em) 100vw, 56vw" width="1520" height="1400" loading="lazy" alt="鍋の中の大根、玉子、こんにゃく、厚揚げ、ちくわぶ、いわしのつみれ、牛すじの絵。">
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="bills">
+        <h3>1人で来て、この注文なら。</h3>
+        <div class="slips">
+          <div class="slip">
+            <p>大根・玉子・厚揚げ・いわしのつみれ・茶めし・ほうじ茶</p>
+            <b>1,470<small>円</small></b>
+            <i>見本の金額</i>
+          </div>
+          <div class="slip">
+            <p>ほうじ茶を瓶ビールに替えると</p>
+            <b>1,970<small>円</small></b>
+            <i>見本の金額</i>
+          </div>
+        </div>
+        <p>席料はありません。頼んでいない小鉢も出しません。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 来る前に -->
+  <section class="rules" id="rules">
+    <h2 class="v"><span><i class="tcy">8</i>席なので、</span><span>決めていることが</span><span>あります。</span></h2>
+    <div class="rlist">
+        <div>
+          <h3 class="v"><span><i class="tcy">1</i>人のとき</span></h3>
+          <p>予約の多くない日は、荷物を置けるように1つ空けてご案内します。話しかけるかどうかは、お客さんにまかせています。</p>
+        </div>
+        <div>
+          <h3 class="v"><span><i class="tcy">4</i>人以上のとき</span></h3>
+          <p>並ぶと端の人の声が届きません。3人までにしています。</p>
+        </div>
+        <div>
+          <h3 class="v"><span>子どもと来るとき</span></h3>
+          <p>17時30分の回にどうぞ。いすが高いので、1人で座れる年齢からです。</p>
+        </div>
+        <div>
+          <h3 class="v"><span>食べられないものが</span><span>あるとき</span></h3>
+          <p>だしは魚と昆布、味つけはしょうゆです。玉子も練り物も牛すじも同じ鍋で煮るので、分けて作ることはできません。アレルギーのある方は、予約の前に確かめてください。</p>
+        </div>
+        <div>
+          <h3 class="v"><span>お酒</span></h3>
+          <p>20歳未満の方と、車を運転する方には出しません。</p>
+        </div>
+        <div>
+          <h3 class="v"><span>遅れるとき</span></h3>
+          <p>30分までは席を空けておきます。鍋は先に始めています。</p>
+        </div>
+    </div>
+    <div class="thing t-tea" aria-hidden="true"><img src="images/yunomi.webp" width="200" height="200" loading="lazy" alt=""></div>
+  </section>
+
+  <!-- 場所と時間 -->
+  <section class="place" id="place">
+    <svg class="corner" viewBox="0 0 1440 620" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4048"/><stop offset=".7" stop-color="#1d2a30"/><stop offset="1" stop-color="#172126"/></linearGradient>
+      <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98e"/><stop offset="1" stop-color="#e8993f"/></linearGradient>
+      <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0aa50" stop-opacity=".75"/><stop offset="1" stop-color="#f0aa50" stop-opacity="0"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe0a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe0a0" stop-opacity="0"/></radialGradient></defs>
+      <rect width="1440" height="620" fill="url(#sky)"/>
+      <path d="M0 210H170V120H360V250H470V170H640V470H0Z" fill="#1b282e"/>
+      <path d="M1160 60H1440V480H1160Z" fill="#1a262c"/>
+      <path d="M60 270h34v44H60zM230 180h30v42h-30zM230 260h30v42h-30zM530 230h28v40h-28zM1300 130h38v52h-38z" fill="#25353c"/>
+      <path d="M0 470H1440V620H0Z" fill="#141c20"/>
+      <g transform="translate(236 96) scale(.8)">
+      <path d="M640 180L700 130H1200L1240 180V480H640Z" fill="#241711"/>
+      <path d="M620 188L694 118H1208L1262 188Z" fill="#110d0c"/>
+      <path d="M620 188H1262V200H620Z" fill="#3b281c"/>
+      <ellipse cx="930" cy="330" rx="430" ry="260" fill="url(#glow)" opacity=".5"/>
+      <rect x="690" y="262" width="130" height="118" fill="url(#lamp)"/>
+      <path d="M722 262V380M755 262V380M788 262V380M690 301H820M690 340H820" stroke="#5a3417" stroke-width="5"/>
+      <rect x="684" y="256" width="142" height="130" fill="none" stroke="#5a3417" stroke-width="9"/>
+      <rect x="872" y="232" width="240" height="248" fill="url(#lamp)"/>
+      <path d="M880 420H1104V480H880Z" fill="#b2662a" opacity=".5"/>
+      <ellipse cx="944" cy="350" rx="24" ry="27" fill="#5d2c10"/>
+      <path d="M904 480V420Q906 382 944 382T986 420V480Z" fill="#5d2c10"/>
+      <rect x="872" y="428" width="150" height="14" fill="#8a4c1f"/>
+      <rect x="866" y="224" width="252" height="256" fill="none" stroke="#4a2b15" stroke-width="12"/>
+      <rect x="852" y="236" width="280" height="8" rx="4" fill="#c9995c"/>
+      <path d="M868 240H929L925 342Q898 348 868 341Z" fill="#27454e"/>
+      <path d="M868 240H929V256H868Z" fill="#17303a" opacity=".6"/><text x="898" y="312">お</text>
+      <path d="M931 240H992L993 342Q961 348 934 341Z" fill="#27454e"/>
+      <path d="M931 240H992V256H931Z" fill="#17303a" opacity=".6"/><text x="961" y="312">で</text>
+      <path d="M994 240H1055L1051 342Q1024 348 994 341Z" fill="#27454e"/>
+      <path d="M994 240H1055V256H994Z" fill="#17303a" opacity=".6"/><text x="1024" y="312">ん</text>
+      <path d="M1057 240H1118L1119 342Q1087 348 1060 341Z" fill="#27454e"/>
+      <path d="M1057 240H1118V256H1057Z" fill="#17303a" opacity=".6"/><text x="1087" y="312">屋</text>
+      <path d="M872 480H1112L1230 620H740Z" fill="url(#spill)"/>
+      <path d="M690 480H820L800 560H640Z" fill="url(#spill)" opacity=".35"/>
+      <path d="M1168 480V400H1212V480" fill="#38261a"/>
+      <path d="M1160 400H1220" stroke="#6b4626" stroke-width="9"/></g></svg>
+    <h2 class="v"><span>みほん市の駅うら、</span><span>明かりが<i class="tcy">1</i>つの角。</span></h2>
+    <div class="info">
+      <dl>
+        <dt>開く日</dt>
+        <dd>月曜から土曜</dd>
+        <dt>時間</dt>
+        <dd>17:30〜19:30／19:45〜21:45（入れ替え）</dd>
+        <dt>席</dt>
+        <dd>カウンター8席・店内は禁煙</dd>
+        <dt>支払い</dt>
+        <dd>現金・カード</dd>
+        <dt>場所</dt>
+        <dd>みほん市（架空の市）。電話番号と住所は、見本のため載せていません。</dd>
+      </dl>
+      <a class="btn" href="#seats">空いている席を見る</a>
+    </div>
+  </section>
+</main>
+
+<section class="made" id="made">
+  <h2>この見本で工夫した点</h2>
+  <div>
+    <div>
+      <h3>席が見える予約</h3>
+      <p>「1名・17:30」と文字で選ぶだけでは、どこに座るか分かりません。店の図から選べるようにし、2人なら並べる席だけを選べます。美容室のいすや、教室の席にも使える形です。</p>
+    </div>
+    <div>
+      <h3>断る前に、次の案を出す</h3>
+      <p>満席のときは、同じ時間に空いている曜日を出します。「空きなし」で終わらせません。</p>
+    </div>
+    <div>
+      <h3>店の特徴を1つに</h3>
+      <p>伝えることを大根の色にしぼり、最初の絵、時間の選び方、席の図でくり返しました。</p>
+    </div>
+    <div>
+      <h3>会計の例</h3>
+      <p>値段の表だけでなく、1人分の合計を2つ載せました。初めての人が、払う金額を想像できます。</p>
+    </div>
+    <div>
+      <h3>写真なし</h3>
+      <p>絵はすべてコードで描いています。撮影の前でも、店の雰囲気を形にできます。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="name">おでん ふたとき</p>
+  <p>このページは、ホームページ制作の見本です。店・場所・品書き・金額・空き状況はすべて架空で、予約は受けていません。</p>
+</footer>
+<a class="btn stick" href="#seats">空いている席を見る</a>
+</body>
+</html>
