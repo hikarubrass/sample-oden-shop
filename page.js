@@ -3,7 +3,7 @@
   'use strict';
 
   const $ = (selector) => document.querySelector(selector);
-  const { SEATS, TIMES, choose, stateOf, noSeat, names, check } = globalThis.Seats;
+  const { SEATS, TIMES, choose, stateOf, noSeat, lostSeat, names, check } = globalThis.Seats;
 
   /* ---- 席の図 ---- */
 
@@ -20,6 +20,8 @@
   const parts = { guide: $('#guide'), none: $('#none'), reserve: $('#reserve'), done: $('#done') };
 
   const result = $('#result');
+  const lost = $('#lost');
+  const map = $('.map');
 
   let touched = false; // 人数・曜日・時間・席のどれかを動かした
   let pressed = 0; // 押した席の番号。0は、まだ選んでいない
@@ -79,17 +81,27 @@
 
   // 低い画面では、図や説明が画面の下にかくれて、変わったことに気づけない。
   // かくれている間だけ、同じ知らせを画面の下に出す
-  const hiddenBelow = () => {
-    if (!parts.reserve.hidden) return [$('#reserve-title'), 88];
-    if (!parts.none.hidden) return [parts.none, 88];
-    return [$('#under'), 0]; // 席を選ぶ前は、図の全体が見えればよい
+  const goal = () => {
+    if (!parts.reserve.hidden) return $('#reserve-title');
+    if (!parts.none.hidden) return parts.none;
+    return lost.hidden ? map : lost;
+  };
+  // 知らせが、いすにかぶるか。縁の輪の分だけ広く見る
+  const coversChair = () => {
+    const box = result.getBoundingClientRect();
+    return chairs.some((chair) => {
+      const seat = chair.getBoundingClientRect();
+      return seat.right + 8 > box.left && seat.left - 8 < box.right && seat.bottom + 8 > box.top && seat.top - 8 < box.bottom;
+    });
   };
   const follow = () => {
-    const [target, margin] = hiddenBelow();
     // 選ぶボタンに重ならないよう、時間のボタンまで見えてから出す
     const picked = pick.getBoundingClientRect().bottom < innerHeight - 88;
-    const below = target.getBoundingClientRect().top > innerHeight - margin;
+    // 空きの知らせは、図が少しでも見えたら出さない
+    const target = goal();
+    const below = target.getBoundingClientRect().top > innerHeight - (target === map ? 0 : 88);
     result.hidden = !(touched && !finished && picked && below);
+    if (!result.hidden) result.hidden = coversChair();
   };
 
   // 今の人数・曜日・時間と、押した席から、図と右の説明を作り直す
@@ -97,9 +109,12 @@
     const plan = readPlan();
     // 条件が変わると、押した席が使えなくなることがある。毎回ここで確かめ直す
     const chosen = pressed ? choose(plan, pressed) : [];
+    lost.textContent = pressed && !chosen.length ? lostSeat(plan, pressed) : '';
+    lost.hidden = !lost.textContent;
     if (!chosen.length) pressed = 0;
 
     book.dataset.time = plan.time;
+    book.classList.toggle('finished', finished);
     $('#pair-note').hidden = plan.people === 1;
     $('#link').setAttribute('d', chosen.length > 1 ? `M${chosen.map((n) => CHAIRS[n - 1].join(' ')).join('L')}` : '');
 
@@ -107,7 +122,9 @@
       const state = chosen.includes(number) ? 'chosen' : stateOf(plan, number);
       const usable = !finished && (state === 'free' || state === 'chosen');
       chairs[i].className = `seat ${state}`;
-      chairs[i].setAttribute('aria-label', `${number}番の席、${STATE_NAMES[state]}`);
+      // 終わったあとは選べないので、「空いています」とは伝えない
+      const label = finished && state !== 'chosen' ? '' : `、${STATE_NAMES[state]}`;
+      chairs[i].setAttribute('aria-label', `${number}番の席${label}`);
       chairs[i].setAttribute('aria-disabled', String(!usable));
       if (state === 'free' || state === 'chosen') chairs[i].setAttribute('aria-pressed', String(state === 'chosen'));
       else chairs[i].removeAttribute('aria-pressed');
@@ -125,7 +142,7 @@
       $('#none-title').textContent = none.title;
       $('#none-text').textContent = none.text;
       show('none');
-      say.textContent = none.title + none.text;
+      say.textContent = lost.textContent + none.title + none.text;
     } else if (chosen.length) {
       const title = `${plan.day}曜の${TIMES[plan.time].start}、${names(chosen)}で予約する`;
       $('#reserve-title').textContent = title;
@@ -141,10 +158,10 @@
     } else {
       show('guide');
       const free = SEATS.filter(({ number }) => stateOf(plan, number) === 'free').map(({ number }) => number);
-      say.textContent = `空き ${names(free)}`;
+      say.textContent = `${lost.textContent}空き ${names(free)}`;
     }
 
-    result.textContent = say.textContent;
+    result.textContent = lost.textContent || say.textContent;
     result.classList.toggle('go', chosen.length > 0);
     follow();
   }
@@ -160,7 +177,7 @@
   });
 
   result.addEventListener('click', () => {
-    const [target] = hiddenBelow();
+    const target = goal();
     if (target === $('#reserve-title')) {
       parts.reserve.scrollIntoView();
       target.focus({ preventScroll: true });
@@ -177,12 +194,14 @@
   const input = (field) => form.elements[field];
   const readForm = () => Object.fromEntries(fields.map((field) => [field, input(field).value]));
 
+  const hints = { name: 'name-example', mail: 'mail-example', avoid: 'avoid-note avoid-example' };
+
   const mark = (field, message) => {
     const error = $(`#${field}-error`);
     error.textContent = message ?? '';
     error.hidden = !message;
     input(field).setAttribute('aria-invalid', String(Boolean(message)));
-    input(field).setAttribute('aria-describedby', message ? `${field}-error ${field}-example` : `${field}-example`);
+    input(field).setAttribute('aria-describedby', message ? `${field}-error ${hints[field]}` : hints[field]);
   };
 
   form.addEventListener('submit', (event) => {
@@ -199,7 +218,10 @@
     $('#sum-people').textContent = `${plan.people}人`;
     $('#sum-time').textContent = `${plan.day}曜　${TIMES[plan.time].range}`;
     $('#sum-seats').textContent = names(choose(plan, pressed));
-    $('#sum-avoid').textContent = input('avoid').value.trim() || 'なし';
+    const avoid = input('avoid').value.trim();
+    $('#sum-avoid').textContent = avoid || 'なし';
+    $('#done-text').hidden = Boolean(avoid);
+    $('#done-text-avoid').hidden = !avoid;
     finished = true;
     say.textContent = '';
     render();
@@ -230,6 +252,14 @@
   book.hidden = false;
   render();
   say.textContent = '';
+
+  // 別のページから戻ると、ブラウザが前に選んだ条件を、この後で戻すことがある。戻し終わってから図を合わせる
+  addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) return; // 画面ごと残っていたときは、そのまま続けられる
+    touched = false;
+    render();
+    say.textContent = '';
+  });
 
   /* ---- スマホの下のボタンと、湯気 ---- */
 

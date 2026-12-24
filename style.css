@@ -309,6 +309,10 @@ h1.v {
 .caution { margin-top: 6px; color: #f3dca9; font-size: .9375rem; }
 #no-script { margin-top: 28px; }
 
+/* 「空いている席を見る」の行き先。高さのある広い画面では見出しから、スマホと低い窓では選ぶ部品から見せる */
+@media (min-width: 45em) and (min-height: 50em) {
+  #choose { scroll-margin-top: 13rem; }
+}
 .pick { display: grid; grid-template-columns: auto 1fr; gap: 26px 48px; margin-top: 34px; }
 .seg { min-width: 0; }
 .seg legend { margin-bottom: 8px; padding: 0; font: 700 1.0625rem/1.6 var(--min); }
@@ -405,6 +409,12 @@ h1.v {
 .chosen { background: var(--karashi); color: #271405; box-shadow: 0 0 0 4px #271405, 0 0 0 8px var(--karashi); }
 .seat[aria-disabled="true"] { cursor: not-allowed; }
 
+/* 予約の見本を終えたあと: 選んだ席のほかを暗くして、押せないと分かるようにする */
+.map::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(20, 14, 10, .68); opacity: 0; pointer-events: none; }
+.finished .map::after { opacity: 1; }
+.finished .chosen { z-index: 2; }
+
+.lost { margin-top: 16px; padding-left: 12px; border-left: 4px solid var(--shiro); font-weight: 700; }
 .under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; margin-top: 18px; font-size: .9375rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .legend li { display: flex; align-items: center; gap: 10px; }
@@ -426,6 +436,7 @@ h1.v {
 .note { color: var(--usu); font-size: .875rem; line-height: 1.8; }
 
 .fld { margin-top: 16px; }
+.fld .note { margin-bottom: 8px; }
 .fld label { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: .9375rem; font-weight: 700; }
 .fld small { color: var(--usu); font-size: .8125rem; font-weight: 500; }
 .fld input, .fld textarea {
@@ -461,7 +472,7 @@ h1.v {
 .sum { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin: 20px 0; }
 .sum dt { color: var(--usu); }
 .sum dd { font-weight: 700; }
-#again { margin-left: -14px; }
+#fill, #again { margin-left: -14px; }
 
 /* 選んだ結果の知らせ。結果が画面の下にかくれているときだけ出る */
 .result { position: fixed; left: var(--gl); bottom: 16px; z-index: 8; max-width: 40rem; }
@@ -492,6 +503,7 @@ h1.v {
 }
 .list { flex: 1; min-width: 0; }
 .yen { margin-bottom: 12px; font-size: .9375rem; font-weight: 700; }
+.list dl + .yen { margin: 14px 0 0; }
 .list dl > div {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -645,7 +657,12 @@ footer .name { margin-bottom: 8px; font-size: 1.375rem; }
   .early { padding: 0; }
   .late { padding: 0 0 0 18px; }
   .late::before { --shade: .75; inset: -50px -60px -60px -20px; }
-  .after { margin: -54px 16px 0 0; padding: 80px 20px 64px; font-size: 1rem; }
+  .after {
+    margin: -54px 16px 0 0;
+    padding: 80px 20px 64px;
+    background: linear-gradient(rgba(255, 214, 140, .85) 0 2px, rgba(122, 58, 14, .8) 2px, #6a2f0b 50px, #33190b);
+    font-size: 1rem;
+  }
   .night .steam { display: block; top: 30px; right: 30%; height: 400px; }
   .thing { display: none; }
 
@@ -654,7 +671,9 @@ footer .name { margin-bottom: 8px; font-size: 1.375rem; }
   .shead h2 { float: right; margin: 0 6px 0 18px; }
   .lead2 { padding-top: 4px; font-size: 1rem; }
   .caution { margin-top: 14px; font-size: .875rem; }
-  .pick { clear: both; gap: 20px; margin: 0; padding-top: 28px; }
+  #choose { clear: both; padding-top: 28px; }
+  #no-script { margin: 0; }
+  .pick { gap: 20px; margin: 0; }
   .seg > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
   .seg span { min-width: 0; padding: 6px 4px; }
   .seg-t > div { gap: 8px; }
@@ -671,7 +690,7 @@ footer .name { margin-bottom: 8px; font-size: 1.375rem; }
   .under { font-size: .90625rem; }
   .legend { gap: 4px 18px; }
   .panel h3, .first, .none strong { font-size: 1.25rem; }
-  .result { left: 16px; right: 16px; padding: 10px 16px; font-size: 1rem; }
+  .result { left: 16px; right: 68px; padding: 10px 14px; font-size: 1rem; } /* 右は、6〜8番のいすの分をあける */
 
   .menu { display: flex; flex-direction: column; }
   .potcol { display: contents; }

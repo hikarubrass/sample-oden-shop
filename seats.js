@@ -66,6 +66,15 @@
       : { title: `この回は、${plan.people}人で並べる席がありません。`, text: `同じ時間なら、${days}に並べます。` };
   }
 
+  // 条件を変えて、押してあった席が使えなくなったときの知らせ
+  function lostSeat(plan, number) {
+    const start = '選んだ席を外しました。';
+    if (noSeat(plan)) return start; // 続きは noSeat の文が伝える
+    return stateOf(plan, number) === 'taken'
+      ? `${start}${number}番は予約ありです。`
+      : `${start}${number}番では${plan.people}人並べません。`;
+  }
+
   const names = (numbers) => numbers.map((number) => `${number}番`).join('・');
 
   // 予約の見本の入力を確かめる。まちがいのある欄だけを返す
@@ -82,5 +91,5 @@
     return wrong;
   }
 
-  globalThis.Seats = { DAYS, TIMES, SEATS, TAKEN, groups, choose, stateOf, otherDays, noSeat, names, check };
+  globalThis.Seats = { DAYS, TIMES, SEATS, TAKEN, groups, choose, stateOf, otherDays, noSeat, lostSeat, names, check };
 })();

@@ -48,7 +48,7 @@
       <div class="lead">
         <p class="kind">カウンター8席のおでん屋</p>
         <p>毎晩、開店の前に新しい大根を鍋へ入れます。<span class="nb">17時30分の回と、</span><span class="nb">19時45分の回。</span>来る時間で、同じ大根の味が変わります。</p>
-        <a class="btn" href="#seats">空いている席を見る</a>
+        <a class="btn" href="#choose">空いている席を見る</a>
       </div>
     </div>
   </section>
@@ -84,34 +84,36 @@
       <div class="sleft">
         <p class="lead2">店を上から見た図です。人数と曜日と時間を選んで、空いている席を押してください。</p>
         <p class="caution">空き状況は見本です。ここから本当の予約はできません。</p>
-        <p class="first" id="no-script">席の図を試すには、ブラウザの JavaScript を有効にしてください。</p>
-        <div class="pick" id="pick" hidden>
-          <fieldset class="seg">
-            <legend>人数</legend>
-            <div>
-              <label><input type="radio" name="people" value="1" checked><span>1人</span></label>
-              <label><input type="radio" name="people" value="2"><span>2人</span></label>
-              <label><input type="radio" name="people" value="3"><span>3人</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="seg">
-            <legend>曜日</legend>
-            <div>
-              <label><input type="radio" name="day" value="月" checked><span>月</span></label>
-              <label><input type="radio" name="day" value="火"><span>火</span></label>
-              <label><input type="radio" name="day" value="水"><span>水</span></label>
-              <label><input type="radio" name="day" value="木"><span>木</span></label>
-              <label><input type="radio" name="day" value="金"><span>金</span></label>
-              <label><input type="radio" name="day" value="土"><span>土</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="seg seg-t">
-            <legend>時間</legend>
-            <div>
-              <label><input type="radio" name="time" value="early" checked><span><img src="images/daikon-early.webp" width="200" height="208" alt=""><em>17:30〜19:30</em>白い大根</span></label>
-              <label><input type="radio" name="time" value="late"><span><img src="images/daikon-late.webp" width="200" height="208" alt=""><em>19:45〜21:45</em>茶色い大根</span></label>
-            </div>
-          </fieldset>
+        <div id="choose">
+          <p class="first" id="no-script">席の図を試すには、ブラウザの JavaScript を有効にしてください。</p>
+          <div class="pick" id="pick" hidden>
+            <fieldset class="seg">
+              <legend>人数</legend>
+              <div>
+                <label><input type="radio" name="people" value="1" checked><span>1人</span></label>
+                <label><input type="radio" name="people" value="2"><span>2人</span></label>
+                <label><input type="radio" name="people" value="3"><span>3人</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="seg">
+              <legend>曜日</legend>
+              <div>
+                <label><input type="radio" name="day" value="月" checked><span>月</span></label>
+                <label><input type="radio" name="day" value="火"><span>火</span></label>
+                <label><input type="radio" name="day" value="水"><span>水</span></label>
+                <label><input type="radio" name="day" value="木"><span>木</span></label>
+                <label><input type="radio" name="day" value="金"><span>金</span></label>
+                <label><input type="radio" name="day" value="土"><span>土</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="seg seg-t">
+              <legend>時間</legend>
+              <div>
+                <label><input type="radio" name="time" value="early" checked><span><img src="images/daikon-early.webp" width="200" height="208" alt=""><em>17:30〜19:30</em>白い大根</span></label>
+                <label><input type="radio" name="time" value="late"><span><img src="images/daikon-late.webp" width="200" height="208" alt=""><em>19:45〜21:45</em>茶色い大根</span></label>
+              </div>
+            </fieldset>
+          </div>
         </div>
       </div>
     </div>
@@ -129,7 +131,8 @@
           </svg>
           <div id="chairs"></div>
         </div>
-        <div class="under" id="under">
+        <p class="lost" id="lost" hidden></p>
+        <div class="under">
           <ul class="legend">
             <li><i class="seat free"></i>空き</li>
             <li><i class="seat taken"></i>予約あり</li>
@@ -154,8 +157,9 @@
         <div id="reserve" hidden>
           <ul class="desc" id="reserve-seats"></ul>
           <h3 id="reserve-title" tabindex="-1"></h3>
-          <p class="note">これは見本のフォームです。入力した内容は送られず、保存もされません。本当の名前やメールアドレスは入れないでください。</p>
+          <p class="note">これは見本のフォームです。入力した内容は送られず、保存もされません。本当の名前やメールアドレス、体のことは入れないでください。</p>
           <form id="form" novalidate autocomplete="off" aria-labelledby="reserve-title">
+            <button class="sub" type="button" id="fill">見本の内容を入れる</button>
             <div class="fld">
               <label for="name">お名前<small>必須・50字まで</small></label>
               <input id="name" name="name" type="text" required aria-describedby="name-example">
@@ -170,20 +174,21 @@
             </div>
             <div class="fld">
               <label for="avoid">食べられないもの<small>任意・200字まで</small></label>
-              <textarea id="avoid" name="avoid" rows="2" aria-describedby="avoid-example"></textarea>
+              <p class="note" id="avoid-note">鍋の品は、魚・小麦・大豆・玉子・牛肉の入った同じ鍋で煮ます。アレルギーのある方に、食べられる品があるとはお約束できません。ここに書いていただければ、使っている材料をメールでお返事します。予約は、返事を読んでから決められます。</p>
+              <textarea id="avoid" name="avoid" rows="2" aria-describedby="avoid-note avoid-example"></textarea>
               <p class="err" id="avoid-error" hidden></p>
               <p class="ex" id="avoid-example">例）牛すじ</p>
             </div>
             <div class="acts">
               <button class="btn" type="submit">この席を予約する</button>
-              <button class="sub" type="button" id="fill">見本の内容を入れる</button>
             </div>
           </form>
         </div>
 
         <div id="done" hidden>
           <h3 id="done-title" tabindex="-1">見本なので、予約は入っていません</h3>
-          <p>実際のサイトなら、ここで予約が決まり、確認のメールが届きます。</p>
+          <p id="done-text">実際のサイトなら、ここで予約が決まり、確認のメールが届きます。</p>
+          <p id="done-text-avoid" hidden>実際のサイトなら、ここで席を仮にとり、使っている材料を店がメールでお返事します。予約は、それを読んでから決められます。</p>
           <dl class="sum">
             <dt>人数</dt><dd id="sum-people"></dd>
             <dt>曜日と時間</dt><dd id="sum-time"></dd>
@@ -233,7 +238,7 @@
           <div>
             <dt>いわしのつみれ</dt>
             <dd class="price">320円</dd>
-            <dd class="word">注文を聞いてから鍋へ</dd>
+            <dd class="word">いわしの身を、粗めに残して</dd>
           </div>
           <div>
             <dt>牛すじ</dt>
@@ -256,6 +261,7 @@
             <dd class="word">お酒はこの1種類だけ</dd>
           </div>
         </dl>
+        <p class="yen">値段は、どれも見本の金額・税込です。</p>
       </div>
     </div>
     <div class="potcol">
@@ -298,11 +304,11 @@
         </div>
         <div>
           <h3 class="v"><span>食べられないものが</span><span>あるとき</span></h3>
-          <p>だしは魚と昆布、味つけはしょうゆです。玉子も練り物も牛すじも同じ鍋で煮るので、分けて作ることはできません。アレルギーのある方は、予約の前に確かめてください。</p>
+          <p>だしは魚と昆布、味つけはしょうゆ（小麦・大豆）です。ちくわぶは小麦、厚揚げは大豆、つみれは魚。玉子も牛すじも同じ鍋で煮るので、分けて作ることはできません。アレルギーのある方は、席を選ぶと開く予約の「食べられないもの」に書いてください。使っている材料をメールでお返事します。来るかどうかは、それを読んで決めてください。</p>
         </div>
         <div>
           <h3 class="v"><span>お酒</span></h3>
-          <p>20歳未満の方と、車を運転する方には出しません。</p>
+          <p>20歳未満の方と、車や自転車を運転する方には出しません。</p>
         </div>
         <div>
           <h3 class="v"><span>遅れるとき</span></h3>
@@ -366,7 +372,7 @@
         <dt>場所</dt>
         <dd>みほん市（架空の市）。電話番号と住所は、見本のため載せていません。</dd>
       </dl>
-      <a class="btn" href="#seats">空いている席を見る</a>
+      <a class="btn" href="#choose">空いている席を見る</a>
     </div>
   </section>
 </main>
@@ -401,6 +407,6 @@
   <p class="name">おでん ふたとき</p>
   <p>このページは、ホームページ制作の見本です。店・場所・品書き・金額・空き状況はすべて架空で、予約は受けていません。</p>
 </footer>
-<a class="btn stick" href="#seats">空いている席を見る</a>
+<a class="btn stick" href="#choose">空いている席を見る</a>
 </body>
 </html>

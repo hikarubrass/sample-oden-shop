@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import '../seats.js';
 
-const { DAYS, SEATS, TAKEN, groups, choose, stateOf, otherDays, noSeat, names, check } = globalThis.Seats;
+const { DAYS, SEATS, TAKEN, groups, choose, stateOf, otherDays, noSeat, lostSeat, names, check } = globalThis.Seats;
 const plan = (people, day, time) => ({ people, day, time });
 
 test('予約が入っている席は、決めた表と同じ', () => {
@@ -91,6 +91,13 @@ test('席がないときは、かならず代わりの曜日がある', () => {
       }
     }
   }
+});
+
+test('条件を変えて席が外れたときは、理由を伝える', () => {
+  assert.equal(lostSeat(plan(1, '月', 'late'), 1), '選んだ席を外しました。1番は予約ありです。');
+  assert.equal(lostSeat(plan(2, '水', 'late'), 1), '選んだ席を外しました。1番では2人並べません。');
+  assert.equal(lostSeat(plan(2, '木', 'late'), 2), '選んだ席を外しました。');
+  assert.equal(lostSeat(plan(1, '金', 'late'), 3), '選んだ席を外しました。');
 });
 
 test('席の名前をつなぐ', () => assert.equal(names([3, 4]), '3番・4番'));
