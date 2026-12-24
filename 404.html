@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <!-- 深いアドレスでも崩れないよう、CSS と JavaScript を中に入れる。中身を変えたら node tools/check-site.mjs --fix -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-pPbFgYFDqreWlHtoQxyLiRkwSZ4fA6KJJ8nhLBA8pSo='; script-src 'sha256-cHoeTYJ680056P0yBirsOoP3h93Pul0BSE2Qm2Voz1c='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>ページが見つかりません｜おでん ふたとき【制作サンプル】</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%233d1d0b'/%3E%3Cpath%20d='M16%205a11%2011%200%200%200%200%2022z'%20fill='%23f5eedc'/%3E%3Cpath%20d='M16%205a11%2011%200%200%201%200%2022z'%20fill='%23cf8737'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --shiro: #f5eedc;
+      --sumi: #2a170b;
+      --min: "Noto Serif JP", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "BIZ UDPMincho", serif;
+      --goth: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      background: #211712;
+      color: var(--shiro);
+      font: 500 1rem/1.9 var(--goth);
+      line-break: strict;
+      overflow-wrap: anywhere;
+      word-break: auto-phrase;
+    }
+    p, h1 { margin: 0; }
+    .sample { padding: 11px clamp(16px, 6.6vw, 96px); background: var(--shiro); color: var(--sumi); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7vw;
+      padding: 40px 24px;
+      background: radial-gradient(50% 60% at 32% 50%, #6a3f20, transparent), linear-gradient(90deg, #26353a, #2b180e);
+    }
+    svg { flex: none; width: min(380px, 40vw); height: auto; overflow: visible; }
+    h1 {
+      font: 800 3.25rem/1.42 var(--min);
+      letter-spacing: .06em;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+    }
+    h1 span { display: block; }
+    main p { max-width: 22em; margin: 28px 0 20px; }
+    a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-underline-offset: 5px; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    @media (max-width: 44.9375em) {
+      .sample { font-size: .8125rem; }
+      main { flex-direction: column; gap: 28px; }
+      svg { width: 180px; }
+      h1 { margin: 0 auto; font-size: 2.375rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="sample"><p>制作サンプル・架空のお店です</p></div>
+<main>
+  <svg viewBox="0 0 300 300" width="300" height="300" aria-hidden="true">
+    <defs>
+        <filter id="b5" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="b1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1"/></filter>
+        <filter id="b2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>
+        <radialGradient id="dish" cx=".42" cy=".38" r=".66"><stop offset="0" stop-color="#5a6a6c"/><stop offset=".72" stop-color="#36464a"/><stop offset=".8" stop-color="#6d8083"/><stop offset=".9" stop-color="#3d4e52"/><stop offset="1" stop-color="#1f2a2d"/></radialGradient>
+    </defs>
+    <g transform="translate(10 10) scale(1.4)"><ellipse cx="106" cy="114" rx="96" ry="92" fill="#1b0b03" opacity=".55" filter="url(#b5)"/><circle cx="100" cy="100" r="95" fill="url(#dish)"/><path d="M26 74A80 80 0 0 1 84 24" stroke="#c6d5d4" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55" filter="url(#b1)"/></g>
+    <g transform="rotate(8 261 145) translate(248 32) scale(.867)"><path d="M12 14L10 250M20 14L22 250" stroke="#1b0b03" stroke-width="6" opacity=".5" transform="translate(7 5)" filter="url(#b2)"/><path d="M8 10L13 10L11.4 250L9.6 250ZM18 10L23 10L22.4 250L20.6 250Z" fill="#4a1c12"/><path d="M8 10L13 10L12.8 44L8.2 44ZM18 10L23 10L23 44L18.2 44Z" fill="#c9a25f"/><path d="M9 46L10 246M19 46L21 246" stroke="#b3694e" stroke-width="1"/></g>
+  </svg>
+  <div>
+    <h1><span>この席は、</span><span>ありません。</span></h1>
+    <p>お探しのページが見つかりませんでした。アドレスが変わったか、入力がちがうかもしれません。</p>
+    <a id="home" href="index.html">店の入口へ戻る</a>
+  </div>
+</main>
+<script>
+    // 「/foo/bar/」のような深いアドレスで開かれると、相対のリンクが切れる。
+    // 自分のアドレスから上へたどって style.css のあるフォルダを探し、店の入口への道に直す
+    (async () => {
+      if (location.protocol === 'file:') return;
+      const parts = location.pathname.split('/').slice(0, -1);
+      for (let n = parts.length; n > 0; n--) {
+        const folder = `${location.origin}${parts.slice(0, n).join('/')}/`;
+        const found = await fetch(`${folder}style.css`, { method: 'HEAD' })
+          .then((answer) => answer.ok && /^text\/css/.test(answer.headers.get('content-type')))
+          .catch(() => false);
+        if (!found) continue;
+        document.querySelector('#home').href = folder;
+        return;
+      }
+    })();
+  </script>
+</body>
+</html>
