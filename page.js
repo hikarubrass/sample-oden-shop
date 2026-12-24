@@ -19,6 +19,9 @@
   const say = $('#say');
   const parts = { guide: $('#guide'), none: $('#none'), reserve: $('#reserve'), done: $('#done') };
 
+  const result = $('#result');
+
+  let touched = false; // 人数・曜日・時間・席のどれかを動かした
   let pressed = 0; // 押した席の番号。0は、まだ選んでいない
   let finished = false; // 予約の見本を終えたところ
 
@@ -57,6 +60,7 @@
     chair.addEventListener('click', () => {
       if (chair.getAttribute('aria-disabled') === 'true') return;
       pressed = number;
+      touched = true;
       render();
     });
     $('#chairs').append(chair);
@@ -71,6 +75,21 @@
 
   const show = (name) => {
     for (const [key, part] of Object.entries(parts)) part.hidden = key !== name;
+  };
+
+  // 低い画面では、図や説明が画面の下にかくれて、変わったことに気づけない。
+  // かくれている間だけ、同じ知らせを画面の下に出す
+  const hiddenBelow = () => {
+    if (!parts.reserve.hidden) return [$('#reserve-title'), 88];
+    if (!parts.none.hidden) return [parts.none, 88];
+    return [$('#under'), 0]; // 席を選ぶ前は、図の全体が見えればよい
+  };
+  const follow = () => {
+    const [target, margin] = hiddenBelow();
+    // 選ぶボタンに重ならないよう、時間のボタンまで見えてから出す
+    const picked = pick.getBoundingClientRect().bottom < innerHeight - 88;
+    const below = target.getBoundingClientRect().top > innerHeight - margin;
+    result.hidden = !(touched && !finished && picked && below);
   };
 
   // 今の人数・曜日・時間と、押した席から、図と右の説明を作り直す
@@ -97,6 +116,7 @@
 
     if (finished) {
       show('done');
+      follow();
       return;
     }
 
@@ -123,6 +143,10 @@
       const free = SEATS.filter(({ number }) => stateOf(plan, number) === 'free').map(({ number }) => number);
       say.textContent = `空き ${names(free)}`;
     }
+
+    result.textContent = say.textContent;
+    result.classList.toggle('go', chosen.length > 0);
+    follow();
   }
 
   pick.addEventListener('change', () => {
@@ -131,8 +155,21 @@
       finished = false;
       pressed = 0;
     }
+    touched = true;
     render();
   });
+
+  result.addEventListener('click', () => {
+    const [target] = hiddenBelow();
+    if (target === $('#reserve-title')) {
+      parts.reserve.scrollIntoView();
+      target.focus({ preventScroll: true });
+    } else {
+      target.scrollIntoView({ block: 'end' });
+    }
+  });
+  addEventListener('scroll', follow, { passive: true });
+  addEventListener('resize', follow);
 
   /* ---- 予約の見本のフォーム（送らない・残さない） ---- */
 

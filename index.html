@@ -129,7 +129,7 @@
           </svg>
           <div id="chairs"></div>
         </div>
-        <div class="under">
+        <div class="under" id="under">
           <ul class="legend">
             <li><i class="seat free"></i>空き</li>
             <li><i class="seat taken"></i>予約あり</li>
@@ -153,7 +153,7 @@
 
         <div id="reserve" hidden>
           <ul class="desc" id="reserve-seats"></ul>
-          <h3 id="reserve-title"></h3>
+          <h3 id="reserve-title" tabindex="-1"></h3>
           <p class="note">これは見本のフォームです。入力した内容は送られず、保存もされません。本当の名前やメールアドレスは入れないでください。</p>
           <form id="form" novalidate autocomplete="off" aria-labelledby="reserve-title">
             <div class="fld">
@@ -194,6 +194,8 @@
         </div>
       </div>
     </div>
+    <!-- 選んだ結果が画面の下にかくれているときだけ出す。押すと、そこへ移る -->
+    <button class="btn result" type="button" id="result" hidden></button>
   </section>
 
   <!-- 品書き -->
