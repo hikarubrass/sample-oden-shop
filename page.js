@@ -23,6 +23,7 @@
   const lost = $('#lost');
   const map = $('.map');
 
+  let drawn = ''; // 図に出している条件
   let touched = false; // 人数・曜日・時間・席のどれかを動かした
   let pressed = 0; // 押した席の番号。0は、まだ選んでいない
   let finished = false; // 予約の見本を終えたところ
@@ -104,9 +105,12 @@
     if (!result.hidden) result.hidden = coversChair();
   };
 
+  const planKey = ({ people, day, time }) => `${people} ${day} ${time}`;
+
   // 今の人数・曜日・時間と、押した席から、図と右の説明を作り直す
   function render() {
     const plan = readPlan();
+    drawn = planKey(plan);
     // 条件が変わると、押した席が使えなくなることがある。毎回ここで確かめ直す
     const chosen = pressed ? choose(plan, pressed) : [];
     lost.textContent = pressed && !chosen.length ? lostSeat(plan, pressed) : '';
@@ -253,14 +257,20 @@
   render();
   say.textContent = '';
 
-  // 別のページから戻ると、ブラウザが前に選んだ条件を、この後で戻すことがある。戻し終わってから図を合わせる
-  addEventListener('pageshow', ({ persisted }) => {
-    // 画面ごと残っていたときは、そのまま続けられる。
-    // 絵を読み終える前に選び始めていたときも、図はもう合っているので、知らせを消さない
-    if (persisted || touched) return;
+  // 別のページから戻ると、ブラウザが前に選んだ条件を、この後で戻すことがある。
+  // 戻したことを知らせるイベントはなく、pageshow は絵を読み終えるまで来ない。
+  // そこで、読み終えるまでは1コマごとに条件を見て、変わっていたら図を合わせる
+  const sync = () => {
+    if (planKey(readPlan()) === drawn) return;
     render();
-    say.textContent = '';
-  });
+    if (!touched) say.textContent = '';
+  };
+  const watchPlan = () => {
+    sync();
+    if (document.readyState !== 'complete') requestAnimationFrame(watchPlan);
+  };
+  watchPlan();
+  addEventListener('pageshow', sync);
 
   /* ---- スマホの下のボタンと、湯気 ---- */
 
