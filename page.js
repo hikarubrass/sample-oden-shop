@@ -86,6 +86,7 @@
     if (!parts.none.hidden) return parts.none;
     return lost.hidden ? map : lost;
   };
+  const isBelow = (element, margin = 0) => element.getBoundingClientRect().top > innerHeight - margin;
   // 知らせが、いすにかぶるか。縁の輪の分だけ広く見る
   const coversChair = () => {
     const box = result.getBoundingClientRect();
@@ -97,9 +98,8 @@
   const follow = () => {
     // 選ぶボタンに重ならないよう、時間のボタンまで見えてから出す
     const picked = pick.getBoundingClientRect().bottom < innerHeight - 88;
-    // 空きの知らせは、図が少しでも見えたら出さない
-    const target = goal();
-    const below = target.getBoundingClientRect().top > innerHeight - (target === map ? 0 : 88);
+    // 予約へ進むボタンのほかは、同じ文（空きの知らせは図）が少しでも見えたら出さない
+    const below = isBelow(goal(), parts.reserve.hidden ? 0 : 88) && (lost.hidden || isBelow(lost));
     result.hidden = !(touched && !finished && picked && below);
     if (!result.hidden) result.hidden = coversChair();
   };
@@ -255,8 +255,9 @@
 
   // 別のページから戻ると、ブラウザが前に選んだ条件を、この後で戻すことがある。戻し終わってから図を合わせる
   addEventListener('pageshow', ({ persisted }) => {
-    if (persisted) return; // 画面ごと残っていたときは、そのまま続けられる
-    touched = false;
+    // 画面ごと残っていたときは、そのまま続けられる。
+    // 絵を読み終える前に選び始めていたときも、図はもう合っているので、知らせを消さない
+    if (persisted || touched) return;
     render();
     say.textContent = '';
   });
