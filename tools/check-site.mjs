@@ -32,7 +32,7 @@ for (const [file, text] of Object.entries(pages)) {
   for (const id of [...linked, ...drawn]) check(ids.includes(id), `${file}: つながり先がない ${id}`);
 
   // リンクと画像: サイトの外を指さず、行き先がある
-  const links = [...text.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  const links = [...text.replace(/<link rel="canonical"[^>]*>/, '').matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
   const sets = [...text.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => m[1].split(',').map((item) => item.trim().split(' ')[0]));
   for (const link of [...links, ...sets]) {
     if (link.startsWith('data:')) continue;
@@ -47,6 +47,13 @@ for (const [file, text] of Object.entries(pages)) {
   check(text.includes("default-src 'none'"), `${file}: 通信を止める決まりがない`);
   check(text.includes('制作サンプル・架空のお店です'), `${file}: 帯がない`);
 }
+
+// 共有されたときの表示: 公開している場所の完全な URL で書いてあり、画像がある
+const SITE = 'https://hikarubrass.github.io/sample-oden-shop/';
+const meta = (name) => pages['index.html'].match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`))?.[1] ?? '';
+check(meta('og:url') === SITE && pages['index.html'].includes(`<link rel="canonical" href="${SITE}">`), '共有用の URL がちがう');
+check(meta('og:image').startsWith(SITE) && existsSync(new URL(meta('og:image').slice(SITE.length), root)), '共有用の画像がない');
+check(meta('og:title') && meta('og:description') && meta('twitter:card') === 'summary_large_image', '共有用の題・説明・twitter:card のどれかがない');
 
 // CSS と JavaScript で使う画像がある
 for (const [, path] of read('style.css').matchAll(/url\("([^"]+)"\)/g)) check(existsSync(new URL(path, root)), `style.css: ファイルがない ${path}`);

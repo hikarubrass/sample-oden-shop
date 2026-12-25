@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>おでん ふたとき｜共有用の画像【制作サンプル】</title>
+<!-- 共有されたときに出る画像の元。1200×630 の画面で撮り、images/ogp.jpg に書き出す。色・書体・絵は style.css と images/ のもの -->
+<link rel="stylesheet" href="../style.css">
+<style>
+html, body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; }
+body { position: relative; display: block; }
+
+.og-band { position: absolute; inset: 0 0 auto; height: 66px; padding-left: 48px; background: var(--shiro); color: var(--sumi); font: 700 36px/66px var(--goth); }
+.og-name { position: absolute; inset: 66px 0 auto; height: 102px; padding-left: 48px; background: linear-gradient(90deg, #2b3b41, #2b211b 55%, #2b180e); font: 800 68px/98px var(--min); letter-spacing: .04em; }
+.og { --armtop: 390px; --armh: 72px; position: absolute; inset: 168px 0 0; overflow: hidden; background: radial-gradient(60% 80% at 60% 40%, #4b2a15, transparent), linear-gradient(90deg, #2b211b, #2b180e); }
+.og .art { width: 830px; }
+.og .stain { animation: none; }
+.og .arm { font-size: 44px; clip-path: none; }
+.og .arm b { left: 198px; }
+.og .arm b + b { left: 607px; }
+.og h1 { position: absolute; top: 13px; right: 118px; font-size: 36px; line-height: 1.85; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<p class="og-band">制作サンプル・架空のお店です</p>
+<p class="og-name">おでん ふたとき</p>
+<div class="og">
+  <div class="art">
+    <img src="../images/pot-early-1948.webp" width="1948" height="1400" alt="">
+    <img class="stain" src="../images/pot-late-1948.webp" width="1948" height="1400" alt="">
+  </div>
+  <div class="arm"><b>17:30</b><b>19:45</b></div>
+  <h1 class="v"><span>早い席は白い大根、</span><span>遅い席は茶色い大根。</span></h1>
+</div>
+</body>
+</html>
