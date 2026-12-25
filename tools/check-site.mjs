@@ -53,6 +53,8 @@ const SITE = 'https://hikarubrass.github.io/sample-oden-shop/';
 const meta = (name) => pages['index.html'].match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`))?.[1] ?? '';
 check(meta('og:url') === SITE && pages['index.html'].includes(`<link rel="canonical" href="${SITE}">`), '共有用の URL がちがう');
 check(meta('og:image').startsWith(SITE) && existsSync(new URL(meta('og:image').slice(SITE.length), root)), '共有用の画像がない');
+// リンクの点検は canonical を外して見るので、404 に入っていないことをここで見る
+check(!/canonical/i.test(missing), '404.html: canonical がある');
 check(meta('og:title') && meta('og:description') && meta('twitter:card') === 'summary_large_image', '共有用の題・説明・twitter:card のどれかがない');
 
 // CSS と JavaScript で使う画像がある
