@@ -45,7 +45,7 @@ for (const [file, text] of Object.entries(pages)) {
   check(levels.every((n, i) => !i || n <= levels[i - 1] + 1), `${file}: 見出しの段が飛んでいる`);
   check(text.includes('<meta name="robots" content="noindex">'), `${file}: noindex がない`);
   check(text.includes("default-src 'none'"), `${file}: 通信を止める決まりがない`);
-  check(text.includes('制作サンプル・架空のお店です'), `${file}: 帯がない`);
+  check(text.replace(/<[^>]+>/g, '').includes('制作サンプル・架空のお店です'), `${file}: 帯がない`);
 }
 
 // 共有されたときの表示: 公開している場所の完全な URL で書いてあり、画像がある

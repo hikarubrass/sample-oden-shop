@@ -158,6 +158,8 @@ h2.v { font-size: var(--h2); }
   line-height: 1.5;
 }
 .sample p { padding: 8px 0; }
+/* 途中で折らない言葉 */
+.nb { white-space: nowrap; }
 .sample a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
 
 .top {

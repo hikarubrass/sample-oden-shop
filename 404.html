@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <!-- 深いアドレスでも崩れないよう、CSS と JavaScript を中に入れる。中身を変えたら node tools/check-site.mjs --fix -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-pPbFgYFDqreWlHtoQxyLiRkwSZ4fA6KJJ8nhLBA8pSo='; script-src 'sha256-cHoeTYJ680056P0yBirsOoP3h93Pul0BSE2Qm2Voz1c='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-ixadsbar9O7OgkbgdRdTRjykzvjC5vg2+Hw6XdY8TmI='; script-src 'sha256-cHoeTYJ680056P0yBirsOoP3h93Pul0BSE2Qm2Voz1c='; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <title>ページが見つかりません｜おでん ふたとき【制作サンプル】</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%233d1d0b'/%3E%3Cpath%20d='M16%205a11%2011%200%200%200%200%2022z'%20fill='%23f5eedc'/%3E%3Cpath%20d='M16%205a11%2011%200%200%201%200%2022z'%20fill='%23cf8737'/%3E%3C/svg%3E">
   <style>
@@ -30,6 +30,7 @@
     }
     p, h1 { margin: 0; }
     .sample { padding: 11px clamp(16px, 6.6vw, 96px); background: var(--shiro); color: var(--sumi); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+    .nb { white-space: nowrap; }
     main {
       flex: 1;
       display: flex;
@@ -59,7 +60,7 @@
   </style>
 </head>
 <body>
-<div class="sample"><p>制作サンプル・架空のお店です</p></div>
+<div class="sample"><p>制作サンプル・<span class="nb">架空のお店です</span></p></div>
 <main>
   <svg viewBox="0 0 300 300" width="300" height="300" aria-hidden="true">
     <defs>
