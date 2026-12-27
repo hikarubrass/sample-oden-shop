@@ -46,6 +46,8 @@ for (const [file, text] of Object.entries(pages)) {
   check(text.includes('<meta name="robots" content="noindex">'), `${file}: noindex がない`);
   check(text.includes("default-src 'none'"), `${file}: 通信を止める決まりがない`);
   check(text.replace(/<[^>]+>/g, '').includes('制作サンプル・架空のお店です'), `${file}: 帯がない`);
+  // 言葉の区切りは nb で囲む。wbr だと、読み上げる名前に空白が入る
+  check(!text.includes('<wbr'), `${file}: wbr がある`);
 }
 
 // 共有されたときの表示: 公開している場所の完全な URL で書いてあり、画像がある
