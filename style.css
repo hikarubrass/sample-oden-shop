@@ -570,7 +570,7 @@ h1.v {
 .made h3 { color: #ffd99c; font-size: 1.375rem; line-height: 1.6; }
 
 footer { padding: 48px var(--gl) 56px; background: #190f0a; font-size: .9375rem; }
-footer .name { margin-bottom: 8px; font-size: 1.375rem; }
+footer .name { margin-bottom: 8px; font-size: min(1.375rem, 11vw); }
 .stick { display: none; }
 
 /* 今いる所の輪。明るい地でも暗い地でも見えるよう、白と濃い色を重ねる */
